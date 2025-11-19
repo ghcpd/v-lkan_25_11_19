@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Event Management - Home</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+<header class="topbar">
+    <h1>EventHub</h1>
+</header>
+<main class="container">
+    <section class="search">
+        <div class="search-left">
+            <input id="search-input" placeholder="Search events by title..." />
+            <select id="filter-category">
+                <option value="">All Categories</option>
+                <option>Design</option>
+                <option>Technology</option>
+                <option>Education</option>
+            </select>
+            <select id="filter-type">
+                <option value="">All Types</option>
+                <option>Online</option>
+                <option>Offline</option>
+            </select>
+        </div>
+        <div class="recent"></div>
+    </section>
+
+    <section id="events" class="grid">
+        {% for e in events %}
+        <article class="card" data-id="{{e.id}}">
+            <div class="card-header">
+                <h3>{{e.title}}</h3>
+                <div class="badge {{e.status}}">{{e.status}}</div>
+            </div>
+            <div class="card-body">
+                <p>{{e.description}}</p>
+                <p class="meta">{{e.location}} • {{e.start_time}}</p>
+            </div>
+            <div class="card-footer">
+                <div class="seats">Seats left: <strong class="remaining">{{e.remaining}}</strong></div>
+                <a class="btn" href="/events/{{e.id}}">View</a>
+            </div>
+        </article>
+        {% endfor %}
+    </section>
+</main>
+<script src="/static/js/app.js"></script>
+<script>
+  // init recent from localStorage and register service worker
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/static/js/service-worker.js');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{event.title}} - Event Details</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+<header class="topbar">
+    <a href="/">← Back</a>
+    <h1>{{event.title}}</h1>
+</header>
+<main class="container">
+    <section class="detail">
+        <div class="left">
+            <div class="card">
+                <h2>{{event.title}}</h2>
+                <p class="meta">{{event.location}} • {{event.start_time}}</p>
+                <p>{{event.description}}</p>
+                <p>Capacity: <span id="capacity">{{event.capacity}}</span></p>
+                <p>Registered: <span id="registered">{{event.registered}}</span></p>
+                <p>Remaining: <strong id="remaining">{{event.remaining}}</strong></p>
+                <form id="register-form">
+                    <input type="text" id="name" name="name" placeholder="Your name" required />
+                    <input type="email" id="email" name="email" placeholder="Your email" required />
+                    <button id="register-btn" class="btn primary" type="submit">Register</button>
+                </form>
+            </div>
+        </div>
+        <div class="right">
+            <div class="card history">
+                <h3>Registration history</h3>
+                <ul id="history-list"></ul>
+            </div>
+            <div class="card">
+                <h3>Share</h3>
+                <button id="share-btn" class="btn">Share Event</button>
+            </div>
+        </div>
+    </section>
+</main>
+<script>
+    window.__EVENT__ = {{ event | tojson }};
+</script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
