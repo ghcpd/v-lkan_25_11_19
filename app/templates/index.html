@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>EventHub | Discover & Register</title>
+	<link rel="stylesheet" href="/static/styles.css" />
+	<link rel="manifest" href="/static/manifest.json" />
+</head>
+
+<body data-page="home">
+	<div class="hero">
+		<div class="hero-content">
+			<h1>EventHub</h1>
+			<p>Discover, explore, and register for events in real-time. Stay in sync with live updates and never miss a session.</p>
+			<a class="primary-btn" href="/create">Create an Event</a>
+		</div>
+	</div>
+
+	<main class="container">
+		<section class="filters-card">
+			<h2>Search & Filter</h2>
+			<form id="filter-form" class="filters-grid">
+				<input type="text" id="search" placeholder="Search by title or description" />
+				<select id="filter-category">
+					<option value="">All categories</option>
+				</select>
+				<select id="filter-type">
+					<option value="">All types</option>
+				</select>
+				<input type="date" id="filter-date" />
+			</form>
+		</section>
+
+		<section>
+			<header class="section-header">
+				<div>
+					<h2>Upcoming & Ongoing Events</h2>
+					<p class="muted">Real-time updates · Seats availability · Live notifications</p>
+				</div>
+			</header>
+			<div id="events-grid" class="events-grid"></div>
+			<div id="no-events" class="empty-state" style="display:none;">
+				<h3>No events found</h3>
+				<p>Try adjusting your filters or search criteria.</p>
+			</div>
+		</section>
+
+		<section id="recent-section" style="display:none;">
+			<header class="section-header">
+				<div>
+					<h2>Recently Viewed</h2>
+					<p class="muted">Quickly jump back to events you've explored.</p>
+				</div>
+			</header>
+			<div id="recent-list" class="recent-list"></div>
+		</section>
+	</main>
+
+	<div id="toast" class="toast"></div>
+
+	<script>
+		window.__EVENTS__ = {{ events_json|safe }};
+	</script>
+	<script src="/static/app.js" type="module"></script>
+</body>
+
+</html>
