@@ -1,0 +1,22 @@
+v-lkan_25_11_19/
+├── app/
+│   ├── db.py
+│   ├── main.py
+│   ├── models.py
+│   ├── templates/
+│   │   ├── index.html
+│   │   └── event.html
+│   └── static/
+│       ├── css/
+│       │   └── styles.css
+│       └── js/
+│           ├── app.js
+│           └── service-worker.js
+├── tests/
+│   └── test_api.py
+├── requirements.txt
+├── Dockerfile
+├── setup.sh
+├── run_test.sh
+├── test_report_template.json
+└── README.md

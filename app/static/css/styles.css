@@ -1,0 +1,29 @@
+/* Modern minimalist styles with gradients and responsive grid */
+:root{--bg:#0f1724;--card:#0b1220;--accent:#7c3aed;--muted:#94a3b8;--glass:rgba(255,255,255,0.04)}
+*{box-sizing:border-box}
+body{font-family:Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(135deg,#071427 0%, #0f1724 60%);color:#e6eef8;margin:0;min-height:100vh}
+.topbar{background:linear-gradient(90deg, rgba(124,58,237,0.1), rgba(14,165,233,0.06));backdrop-filter: blur(10px);display:flex;align-items:center;gap:18px;padding:14px 24px;border-bottom:1px solid rgba(255,255,255,0.03)}
+.topbar h1{margin:0;font-size:20px;letter-spacing:0.4px}
+.container{max-width:1100px;margin:30px auto;padding:0 22px}
+.search{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:18px}
+.search-left{display:flex;gap:10px;flex:1}
+.search input, .search select{padding:10px 12px;background:var(--card);border:1px solid rgba(255,255,255,0.03);color:#e6eef8;border-radius:8px}
+.recent{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);padding:14px;border-radius:12px}
+.card h3{margin:0 0 6px 0}
+.card p.meta{color:var(--muted);font-size:13px;margin:8px 0}
+.card-header{display:flex;justify-content:space-between;align-items:center}
+.badge{padding:6px 8px;border-radius:10px;font-weight:700;font-size:12px;text-transform:capitalize}
+.badge.upcoming{background:linear-gradient(90deg,var(--accent),#06b6d4);color:white}
+.badge.ongoing{background:#22c55e;color:#083019}
+.badge.ended{background:#ef4444;color:#fff}
+.card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.btn{display:inline-block;padding:8px 12px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:inherit;text-decoration:none}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#06b6d4);box-shadow:0 6px 18px rgba(124,58,237,0.12);border:none}
+.container .detail{display:flex;gap:22px}
+.left{flex:2}
+.right{flex:1}
+.history ul{list-style:none;padding:0;margin:0}
+.history li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.03)}
+@media (max-width:800px){.container .detail{flex-direction:column}}
