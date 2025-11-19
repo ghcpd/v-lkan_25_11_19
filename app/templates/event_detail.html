@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>{{ event.title }} | EventHub</title>
+	<link rel="stylesheet" href="/static/styles.css" />
+</head>
+
+<body data-page="event-detail">
+	<header class="sub-hero">
+		<div class="sub-hero-content">
+			<a href="/" class="back-link">← Back to events</a>
+			<h1>{{ event.title }}</h1>
+			<p class="muted">{{ event.location }} · {{ event.category or 'General' }} · {{ event.type or 'Event' }}</p>
+		</div>
+	</header>
+
+	<main class="container detail-layout">
+		<section class="detail-card">
+			<div class="status-badge status-{{ event.status }}">{{ event.status.title() }}</div>
+			<h2>Description</h2>
+			<p>{{ event.description }}</p>
+
+			<div class="detail-meta">
+				<div>
+					<strong>Starts</strong>
+					<span>{{ event.start_time }}</span>
+				</div>
+				<div>
+					<strong>Ends</strong>
+					<span>{{ event.end_time }}</span>
+				</div>
+				<div>
+					<strong>Capacity</strong>
+					<span>{{ event.capacity }}</span>
+				</div>
+			</div>
+
+			<div class="detail-meta">
+				<div>
+					<strong>Registered</strong>
+					<span id="registered-count">{{ event.registered_count }}</span>
+				</div>
+				<div>
+					<strong>Remaining Seats</strong>
+					<span id="remaining-seats">{{ event.remaining_seats }}</span>
+				</div>
+			</div>
+		</section>
+
+		<aside class="action-card">
+			<h3>Register now</h3>
+			<p class="muted">Secure your spot. Live updates when others join.</p>
+			<form id="register-form" class="form">
+				<input type="text" name="name" placeholder="Your name" required />
+				<input type="email" name="email" placeholder="Your email" required />
+				<button id="register-btn" type="submit" class="primary-btn">Register</button>
+				<small id="register-note" class="muted"></small>
+			</form>
+			<div id="register-feedback" class="feedback" aria-live="polite"></div>
+			<div class="info">
+				<strong>Tip:</strong> You'll see live notifications when others register.
+			</div>
+		</aside>
+	</main>
+
+	<div id="toast" class="toast"></div>
+
+	<script>
+		window.__EVENT__ = {{ event_json|safe }};
+	</script>
+	<script src="/static/app.js" type="module"></script>
+</body>
+
+</html>

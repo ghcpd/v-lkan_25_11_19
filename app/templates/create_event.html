@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Create Event | EventHub</title>
+	<link rel="stylesheet" href="/static/styles.css" />
+</head>
+
+<body data-page="create-event">
+	<header class="sub-hero">
+		<div class="sub-hero-content">
+			<a href="/" class="back-link">← Back to events</a>
+			<h1>Create a New Event</h1>
+			<p class="muted">Share your experience with the community. Fill in the details and go live instantly.</p>
+		</div>
+	</header>
+
+	<main class="container">
+		<section class="form-card">
+			<form id="create-event-form" class="form">
+				<input type="text" name="title" placeholder="Event title" required />
+				<textarea name="description" placeholder="Event description" rows="4" required></textarea>
+				<input type="text" name="location" placeholder="Location" required />
+				<input type="text" name="category" placeholder="Category (e.g., Tech, Arts)" />
+				<input type="text" name="type" placeholder="Type (e.g., Workshop, Meetup)" />
+				<label>Start time</label>
+				<input type="datetime-local" name="start_time" required />
+				<label>End time</label>
+				<input type="datetime-local" name="end_time" required />
+				<input type="number" name="capacity" placeholder="Capacity" min="1" required />
+				<button type="submit" class="primary-btn">Create Event</button>
+			</form>
+			<div id="create-feedback" class="feedback" aria-live="polite"></div>
+		</section>
+	</main>
+
+	<script src="/static/app.js" type="module"></script>
+</body>
+
+</html>
