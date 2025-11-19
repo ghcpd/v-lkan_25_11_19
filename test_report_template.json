@@ -1,0 +1,37 @@
+{
+  "test_run": {
+    "timestamp": "",
+    "environment": "",
+    "python_version": ""
+  },
+  "summary": {
+    "total_tests": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "status": "NOT_RUN"
+  },
+  "test_suites": [
+    {
+      "name": "Unit Tests",
+      "file": "tests/test_api.py",
+      "tests": []
+    },
+    {
+      "name": "Integration Tests",
+      "file": "tests/test_integration.py",
+      "tests": []
+    }
+  ],
+  "coverage": {
+    "total_coverage": 0,
+    "lines_covered": 0,
+    "lines_total": 0,
+    "report_path": ""
+  },
+  "notes": [
+    "This is a template for test reporting",
+    "Actual test results will be populated during test execution",
+    "See run_test.sh for report generation"
+  ]
+}
