@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pulse Events | Manage, Discover, Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="hero-tag">Real-time event intelligence</p>
+          <h1>Craft memorable events. Join vibrant communities.</h1>
+          <p class="hero-subtitle">
+            Browse curated happenings, register instantly, and stay in sync with live
+            attendance signals.
+          </p>
+        </div>
+        <div class="hero-kpis">
+          <div>
+            <span id="liveEvents">0</span>
+            <p>Upcoming events</p>
+          </div>
+          <div>
+            <span id="activeSeats">0</span>
+            <p>Open seats</p>
+          </div>
+          <div>
+            <span id="todayRegistrations">0</span>
+            <p>Today&apos;s registrations</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="panels">
+        <article class="panel filters">
+          <h2>Discover events</h2>
+          <form id="filterForm">
+            <label>
+              Search
+              <input type="text" name="search" placeholder="Design, Austin, Mobility…" />
+            </label>
+            <label>
+              Date
+              <input type="date" name="date" />
+            </label>
+            <label>
+              Category
+              <select name="category">
+                <option value="">Any</option>
+                <option>Design</option>
+                <option>Technology</option>
+                <option>Community</option>
+                <option>Business</option>
+              </select>
+            </label>
+            <label>
+              Type
+              <select name="type">
+                <option value="">Any</option>
+                <option>In-Person</option>
+                <option>Virtual</option>
+                <option>Hybrid</option>
+              </select>
+            </label>
+            <button type="submit">Update feed</button>
+            <button type="button" id="resetFilters" class="ghost">Reset</button>
+          </form>
+        </article>
+
+        <article class="panel create">
+          <h2>Launch a new experience</h2>
+          <form id="createEventForm">
+            <div class="double">
+              <label>
+                Title
+                <input type="text" name="title" required />
+              </label>
+              <label>
+                Category
+                <input type="text" name="category" required />
+              </label>
+            </div>
+            <label>
+              Description
+              <textarea name="description" rows="2" required></textarea>
+            </label>
+            <div class="double">
+              <label>
+                Event Date
+                <input type="date" name="eventDate" required />
+              </label>
+              <label>
+                Start Time
+                <input type="time" name="startTime" required />
+              </label>
+            </div>
+            <div class="double">
+              <label>
+                Location
+                <input type="text" name="location" required />
+              </label>
+              <label>
+                Mode
+                <select name="eventType">
+                  <option>In-Person</option>
+                  <option>Virtual</option>
+                  <option>Hybrid</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Capacity
+              <input type="number" name="capacity" min="1" required />
+            </label>
+            <button type="submit">Create event</button>
+            <p class="muted">New events appear immediately in the catalog with WebSocket broadcasts.</p>
+          </form>
+        </article>
+      </section>
+
+      <section class="content">
+        <div class="events-panel">
+          <div class="panel-title">
+            <h2>Live catalog</h2>
+            <span id="lastUpdated"></span>
+          </div>
+          <div id="eventsGrid" class="events-grid"></div>
+          <div class="offline-hint" id="offlineHint" hidden>
+            <p>You&apos;re browsing from cache. We&apos;ll sync when you reconnect.</p>
+          </div>
+        </div>
+
+        <aside class="details-panel">
+          <div id="eventDetails" class="event-details empty-state">
+            <p>Select an event to preview details, availability, and registration form.</p>
+          </div>
+          <div class="recently-viewed">
+            <h3>Recently viewed</h3>
+            <ul id="recentEvents"></ul>
+          </div>
+          <div class="history-feed">
+            <h3>Live notifications</h3>
+            <ul id="notificationFeed"></ul>
+          </div>
+        </aside>
+      </section>
+    </div>
+
+    <div id="toastStack" class="toast-stack"></div>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js" integrity="sha384-5NZcK8BPVKx/aRXefxWWEXUOYaL6VLdystD5nq2WEYLRh1SeDsICoZ6irMIXwFkC" crossorigin="anonymous"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+v-lkan_25_11_19/
+├── app.py
+├── Dockerfile
+├── README.md
+├── requirements.txt
+├── run_test.sh
+├── setup.sh
+├── test_report_template.json
+├── project_structure.txt
+├── event_manager/
+│   ├── __init__.py
+│   ├── db.py
+│   └── routes.py
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── app.js
+│   └── service-worker.js
+├── templates/
+│   └── index.html
+└── tests/
+    ├── conftest.py
+    └── test_api.py
